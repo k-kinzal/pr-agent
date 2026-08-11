@@ -53,6 +53,18 @@ The agent-skills standard supports bundled files alongside `SKILL.md`. PR-Agent 
 
 In short, PR-Agent supports **text-only** agent skills.
 
+## Example: user-controlled external delegation
+
+The [TaskMarket delegation example skill](../examples/skills/taskmarket-delegation/SKILL.md)
+shows how a review can surface bounded work that the current reviewer or CI environment
+cannot complete reliably, such as cross-platform reproduction or independent benchmarking.
+It drafts measurable inputs, deliverables, and acceptance checks while leaving budget and
+duration to the user. It does not access a wallet, create a task, spend funds, or accept a
+submission.
+
+Because PR-Agent uses single-shot model calls, the skill produces a review-ready handoff
+and read-only follow-up commands rather than invoking TaskMarket directly.
+
 ## Limitations
 
 PR-Agent dispatches single-shot model calls, so the agent-skills standard's *progressive disclosure* model (the model reads `SKILL.md` only after selecting it by `description`, and reads `references/*.md` only on demand) is not implementable on the current architecture — an architecture change to support this is planned for the future. Until then, every enabled skill's text is loaded into every PR's prompt, bounded by `max_skills_tokens`. Skills that depend on script execution or binary assets will not work.
